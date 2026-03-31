@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ComplianceAuditor — Executive Summary</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; color: #2d3748; background: #f7fafc; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #1a3c5e, #2c5282); color: white; padding: 30px; border-radius: 10px; margin-bottom: 25px; }
+    h1 { margin: 0 0 8px 0; font-size: 26px; }
+    h2 { color: #2c5282; border-left: 4px solid #2c5282; padding-left: 12px; }
+    .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .risk-banner { padding: 15px 20px; border-radius: 8px; margin: 15px 0; font-size: 15px; }
+    .critical { background: #fff5f5; border-left: 6px solid #fc8181; color: #9b2c2c; }
+    .high { background: #fffaf0; border-left: 6px solid #fbd38d; color: #7b341e; }
+    .medium { background: #fffff0; border-left: 6px solid #faf089; color: #744210; }
+    .good { background: #f0fff4; border-left: 6px solid #68d391; color: #276749; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin: 15px 0; }
+    .metric { text-align: center; background: #f7fafc; padding: 15px; border-radius: 8px; }
+    .metric .value { font-size: 32px; font-weight: 700; }
+    .metric .label { font-size: 11px; text-transform: uppercase; color: #718096; letter-spacing: 1px; }
+    .red { color: #e53e3e; }
+    .orange { color: #dd6b20; }
+    .green { color: #38a169; }
+    .blue { color: #3182ce; }
+    .gray { color: #718096; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #2c5282; color: white; padding: 10px; text-align: left; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tr:hover { background: #ebf8ff; }
+    .progress-wrap { background: #e2e8f0; border-radius: 10px; height: 18px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 10px; }
+    .pct-good { background: #68d391; }
+    .pct-ok { background: #fbd38d; }
+    .pct-bad { background: #fc8181; }
+    footer { text-align: center; padding: 15px; font-size: 11px; color: #a0aec0; }
+    .badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .badge-critical { background: #fed7d7; color: #9b2c2c; }
+    .badge-high { background: #feebc8; color: #7b341e; }
+    .badge-medium { background: #fefcbf; color: #744210; }
+    .badge-low { background: #c6f6d5; color: #276749; }
+    .recommendation { background: #ebf8ff; border-left: 4px solid #3182ce; padding: 12px 15px; border-radius: 4px; margin: 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔐 Executive Compliance Summary</h1>
+    <p style="opacity:0.85; margin:0;">Generated: 2026-03-31 19:15 UTC | ComplianceAuditor v1.0.0 | Author: Edward Marez</p>
+  </div>
+
+  <!-- Risk banner -->
+  
+    
+    <div class="risk-banner critical">
+      <strong>⚠ CRITICAL RISK IDENTIFIED</strong> — 2 critical finding(s) require immediate remediation.
+    </div>
+    
+
+    <div class="card">
+      <h2>Overall Risk Profile</h2>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="value red">
+            CRITICAL
+          </div>
+          <div class="label">Overall Risk</div>
+        </div>
+        <div class="metric">
+          <div class="value">265</div>
+          <div class="label">Risk Score</div>
+        </div>
+        <div class="metric">
+          <div class="value red">2</div>
+          <div class="label">Critical</div>
+        </div>
+        <div class="metric">
+          <div class="value orange">4</div>
+          <div class="label">High</div>
+        </div>
+        <div class="metric">
+          <div class="value" style="color:#ca8a04">4</div>
+          <div class="label">Medium</div>
+        </div>
+        <div class="metric">
+          <div class="value green">16</div>
+          <div class="label">Low</div>
+        </div>
+      </div>
+    </div>
+  
+
+  <!-- Framework compliance table -->
+  <div class="card">
+    <h2>Framework Compliance Overview</h2>
+    <table>
+      <thead><tr>
+        <th>Framework</th><th>Progress</th><th>Compliance</th>
+        <th>Passed</th><th>Failed</th><th>Risk Score</th>
+      </tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>NIST 800-53 Rev 5</strong><br><small style="color:#718096">v5.1</small></td>
+          <td width="200">
+            <div class="progress-wrap">
+              <div class="progress-fill pct-bad"
+                   style="width:42.1%"></div>
+            </div>
+          </td>
+          <td><strong class="red">
+            42.1%</strong></td>
+          <td class="green">8</td>
+          <td class="red">11</td>
+          <td><strong>127</strong></td>
+        </tr>
+        
+        <tr>
+          <td><strong>CIS Benchmarks for Linux</strong><br><small style="color:#718096">v2.0</small></td>
+          <td width="200">
+            <div class="progress-wrap">
+              <div class="progress-fill pct-bad"
+                   style="width:57.5%"></div>
+            </div>
+          </td>
+          <td><strong class="red">
+            57.5%</strong></td>
+          <td class="green">23</td>
+          <td class="red">17</td>
+          <td><strong>138</strong></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Top Priority Findings -->
+  
+  <div class="card">
+    <h2>Top Priority Findings</h2>
+    <table>
+      <thead><tr>
+        <th>Framework</th><th>Control</th><th>Severity</th><th>Finding</th><th>Recommended Action</th>
+      </tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><small>cis-linux</small></td>
+          <td><strong>CIS-5.2.8</strong><br><small>Ensure SSH root login is disabled</small></td>
+          <td>
+            <span class="badge badge-critical">
+              CRITICAL (20)
+            </span>
+          </td>
+          <td style="font-size:13px;">PermitRootLogin=yes (should be &#39;no&#39; or &#39;prohibit-password&#39;).</td>
+          <td style="font-size:13px;">Set in /etc/ssh/sshd_config: PermitRootLogin no</td>
+        </tr>
+        
+        <tr>
+          <td><small>cis-linux</small></td>
+          <td><strong>CIS-5.2.9</strong><br><small>Ensure SSH PermitEmptyPasswords is disab</small></td>
+          <td>
+            <span class="badge badge-critical">
+              CRITICAL (20)
+            </span>
+          </td>
+          <td style="font-size:13px;">PermitEmptyPasswords=yes (should be &#39;no&#39;).</td>
+          <td style="font-size:13px;">Set in /etc/ssh/sshd_config: PermitEmptyPasswords no</td>
+        </tr>
+        
+        <tr>
+          <td><small>nist</small></td>
+          <td><strong>AC-17</strong><br><small>Remote Access</small></td>
+          <td>
+            <span class="badge badge-high">
+              HIGH (16)
+            </span>
+          </td>
+          <td style="font-size:13px;">PermitRootLogin is not disabled; PermitEmptyPasswords is enabled</td>
+          <td style="font-size:13px;">Disable root login via SSH (PermitRootLogin no)</td>
+        </tr>
+        
+        <tr>
+          <td><small>nist</small></td>
+          <td><strong>IA-5</strong><br><small>Authenticator Management</small></td>
+          <td>
+            <span class="badge badge-high">
+              HIGH (16)
+            </span>
+          </td>
+          <td style="font-size:13px;">PASS_MAX_DAYS=99999 (should be ≤365)</td>
+          <td style="font-size:13px;">Set minimum password length to 14+ characters</td>
+        </tr>
+        
+        <tr>
+          <td><small>nist</small></td>
+          <td><strong>SC-7</strong><br><small>Boundary Protection</small></td>
+          <td>
+            <span class="badge badge-high">
+              HIGH (16)
+            </span>
+          </td>
+          <td style="font-size:13px;">No active host-based firewall detected (iptables/nftables/ufw).</td>
+          <td style="font-size:13px;">Enable and configure host-based firewall (iptables/nftables/ufw)</td>
+        </tr>
+        
+        <tr>
+          <td><small>nist</small></td>
+          <td><strong>SI-2</strong><br><small>Flaw Remediation</small></td>
+          <td>
+            <span class="badge badge-high">
+              HIGH (16)
+            </span>
+          </td>
+          <td style="font-size:13px;">10 security updates pending (total: 27).</td>
+          <td style="font-size:13px;">Enable automatic security updates</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  <!-- Recommendations -->
+  <div class="card">
+    <h2>Executive Recommendations</h2>
+    
+    <div class="recommendation">
+      <strong>Immediate:</strong> Address 2 critical finding(s) within 24-72 hours.
+      These represent the highest risk to your security posture.
+    </div>
+    
+    
+    <div class="recommendation">
+      <strong>30-Day Plan:</strong> Address 4 high-severity finding(s).
+      Schedule remediation sprints and assign owners.
+    </div>
+    
+    
+    <div class="recommendation">
+      <strong>90-Day Plan:</strong> Address 4 medium-severity finding(s)
+      in the next quarterly security review cycle.
+    </div>
+    
+    <div class="recommendation">
+      <strong>Ongoing:</strong> Schedule quarterly audits. Maintain audit trail evidence for compliance documentation.
+    </div>
+  </div>
+
+  <footer>
+    ComplianceAuditor v1.0.0 | Author: Edward Marez | MIT License |
+    Covers CSIS-3313 (Risk Management &amp; Compliance) and CSIS-4323 (IT Security Auditing)
+  </footer>
+</div>
+</body>
+</html>

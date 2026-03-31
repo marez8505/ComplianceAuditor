@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compliance Scorecard</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7fafc; padding: 20px; }
+    .scorecard { max-width: 800px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 30px; }
+    h1 { color: #1a3c5e; text-align: center; }
+    .framework-name { color: #2c5282; font-size: 20px; text-align: center; }
+    .big-score { text-align: center; font-size: 72px; font-weight: 700; margin: 20px 0; }
+    .green { color: #38a169; }
+    .orange { color: #dd6b20; }
+    .red { color: #e53e3e; }
+    .progress { height: 30px; background: #e2e8f0; border-radius: 15px; overflow: hidden; margin: 10px 0; }
+    .fill { height: 100%; border-radius: 15px; transition: width 0.5s; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th { background: #2c5282; color: white; padding: 10px; }
+    td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
+    .findings h3 { color: #c53030; }
+  </style>
+</head>
+<body>
+<div class="scorecard">
+  <h1>🔐 Compliance Scorecard</h1>
+  {% for r in audit_results %}
+  <p class="framework-name">{{ r.framework_name }} — {{ r.baseline }} Baseline</p>
+  <div class="big-score {% if r.compliance_percentage >= 80 %}green{% elif r.compliance_percentage >= 60 %}orange{% else %}red{% endif %}">
+    {{ r.compliance_percentage }}%
+  </div>
+  <div class="progress">
+    <div class="fill {% if r.compliance_percentage >= 80 %}green{% elif r.compliance_percentage >= 60 %}orange{% else %}red{% endif %}"
+         style="width: {{ r.compliance_percentage }}%; background: {% if r.compliance_percentage >= 80 %}#68d391{% elif r.compliance_percentage >= 60 %}#fbd38d{% else %}#fc8181{% endif %}"></div>
+  </div>
+  <table>
+    <tr><th>Passed</th><th>Failed</th><th>N/A</th><th>Manual</th><th>Risk Score</th></tr>
+    <tr>
+      <td style="color:green">{{ r.passed }}</td>
+      <td style="color:red">{{ r.failed }}</td>
+      <td>{{ r.not_applicable }}</td>
+      <td>{{ r.manual }}</td>
+      <td><strong>{{ r.aggregate_risk_score }}</strong></td>
+    </tr>
+  </table>
+
+  {% if r.top_findings %}
+  <div class="findings">
+    <h3>Top Risk Findings</h3>
+    <table>
+      <tr><th>Control</th><th>Name</th><th>Risk Level</th><th>Score</th></tr>
+      {% for f in r.top_findings %}
+      <tr>
+        <td>{{ f.control_id }}</td>
+        <td>{{ f.control_name }}</td>
+        <td>{{ f.risk_level.value }}</td>
+        <td>{{ f.risk_score }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+  {% endfor %}
+  <p style="text-align:center;font-size:11px;color:#a0aec0;">ComplianceAuditor v1.0.0 | Edward Marez | MIT License</p>
+</div>
+</body>
+</html>

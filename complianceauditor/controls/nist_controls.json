@@ -1,0 +1,515 @@
+{
+  "framework": "NIST 800-53 Rev 5",
+  "version": "5.1",
+  "families": {
+    "AC": "Access Control",
+    "AU": "Audit and Accountability",
+    "CM": "Configuration Management",
+    "IA": "Identification and Authentication",
+    "SC": "System and Communications Protection",
+    "SI": "System and Information Integrity"
+  },
+  "controls": [
+    {
+      "id": "AC-2",
+      "name": "Account Management",
+      "family": "AC",
+      "description": "The organization manages information system accounts, including establishing, activating, modifying, reviewing, disabling, and removing accounts.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_account_management",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement a formal account management process",
+        "Review user accounts quarterly",
+        "Disable inactive accounts after 90 days",
+        "Remove terminated user accounts within 24 hours",
+        "Maintain an account inventory"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AC-2", "CIS Control 5"],
+      "related_controls": ["AC-3", "AC-6", "IA-2"]
+    },
+    {
+      "id": "AC-3",
+      "name": "Access Enforcement",
+      "family": "AC",
+      "description": "The information system enforces approved authorizations for logical access to information and system resources.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_access_enforcement",
+      "likelihood": 3,
+      "impact": 5,
+      "remediation": [
+        "Implement role-based access control (RBAC)",
+        "Apply principle of least privilege",
+        "Use access control lists on sensitive files",
+        "Review and audit access permissions regularly",
+        "Enforce separation of duties"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AC-3"],
+      "related_controls": ["AC-2", "AC-6", "AC-17"]
+    },
+    {
+      "id": "AC-6",
+      "name": "Least Privilege",
+      "family": "AC",
+      "description": "The organization employs the principle of least privilege, allowing only authorized accesses for users which are necessary to accomplish assigned tasks.",
+      "priority": "P1",
+      "baseline": ["Moderate", "High"],
+      "check_id": "check_least_privilege",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Audit sudo access and remove unnecessary privileges",
+        "Ensure no users have UID 0 except root",
+        "Review and restrict SUID/SGID binaries",
+        "Implement privilege escalation logging",
+        "Regularly review group memberships"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AC-6", "CIS Control 6"],
+      "related_controls": ["AC-2", "AC-3"]
+    },
+    {
+      "id": "AC-7",
+      "name": "Unsuccessful Logon Attempts",
+      "family": "AC",
+      "description": "The information system enforces a limit of consecutive invalid logon attempts by a user and automatically locks the account.",
+      "priority": "P2",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_login_attempts",
+      "likelihood": 4,
+      "impact": 3,
+      "remediation": [
+        "Configure pam_tally2 or pam_faillock to lock accounts after 5 failed attempts",
+        "Set account lockout duration to at least 15 minutes",
+        "Configure /etc/pam.d/system-auth with appropriate auth required pam_faillock.so settings",
+        "Log failed authentication attempts",
+        "Alert on repeated failed login attempts"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AC-7", "CIS Benchmark 5.4.2"],
+      "related_controls": ["AC-2", "IA-5"]
+    },
+    {
+      "id": "AC-17",
+      "name": "Remote Access",
+      "family": "AC",
+      "description": "The organization establishes and documents usage restrictions and implementation guidance for each type of remote access allowed.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_remote_access",
+      "likelihood": 4,
+      "impact": 4,
+      "remediation": [
+        "Disable root login via SSH (PermitRootLogin no)",
+        "Use SSH protocol 2 only",
+        "Limit SSH access to authorized users/groups",
+        "Implement MFA for remote access",
+        "Use VPN for remote administrative access"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AC-17", "CIS Benchmark 5.2"],
+      "related_controls": ["AC-2", "IA-2", "SC-8"]
+    },
+    {
+      "id": "AU-2",
+      "name": "Event Logging",
+      "family": "AU",
+      "description": "The organization determines that the information system is capable of auditing defined auditable events.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_event_logging",
+      "likelihood": 3,
+      "impact": 3,
+      "remediation": [
+        "Install and enable auditd",
+        "Configure audit rules for authentication events",
+        "Configure audit rules for privilege escalation",
+        "Configure audit rules for file access",
+        "Enable system logging via rsyslog or syslog-ng"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AU-2", "CIS Benchmark 4.1"],
+      "related_controls": ["AU-3", "AU-6", "AU-12"]
+    },
+    {
+      "id": "AU-3",
+      "name": "Content of Audit Records",
+      "family": "AU",
+      "description": "The information system produces audit records that contain information to establish what, when, where, by whom events occurred.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_audit_content",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Ensure audit records include: date/time, user ID, event type, outcome",
+        "Configure auditd to log process IDs and session IDs",
+        "Include source IP addresses in authentication logs",
+        "Ensure system clock is synchronized via NTP",
+        "Review log format for completeness"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AU-3"],
+      "related_controls": ["AU-2", "AU-8", "AU-12"]
+    },
+    {
+      "id": "AU-6",
+      "name": "Audit Record Review",
+      "family": "AU",
+      "description": "The organization reviews and analyzes information system audit records for indications of inappropriate or unusual activity.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_audit_review",
+      "likelihood": 3,
+      "impact": 3,
+      "remediation": [
+        "Implement centralized log management (SIEM)",
+        "Configure automated alerts for suspicious activity",
+        "Conduct weekly log reviews",
+        "Document log review procedures",
+        "Train staff on log analysis"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AU-6"],
+      "related_controls": ["AU-2", "SI-4"]
+    },
+    {
+      "id": "AU-8",
+      "name": "Time Stamps",
+      "family": "AU",
+      "description": "The information system uses internal system clocks to generate time stamps for audit records.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_timestamps",
+      "likelihood": 2,
+      "impact": 2,
+      "remediation": [
+        "Install and configure NTP (chrony or ntpd)",
+        "Synchronize to authoritative time sources",
+        "Configure timezone appropriately",
+        "Verify time synchronization is working",
+        "Monitor for time drift"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AU-8", "CIS Benchmark 2.2.1"],
+      "related_controls": ["AU-3"]
+    },
+    {
+      "id": "AU-12",
+      "name": "Audit Record Generation",
+      "family": "AU",
+      "description": "The information system provides audit record generation capability for auditable events defined in AU-2.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_audit_generation",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Enable auditd service and ensure it starts at boot",
+        "Configure comprehensive audit rules in /etc/audit/audit.rules",
+        "Set appropriate audit buffer sizes",
+        "Configure audit failure handling (PANIC or SYSLOG)",
+        "Test audit rule generation with auditctl -l"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 AU-12"],
+      "related_controls": ["AU-2", "AU-3"]
+    },
+    {
+      "id": "CM-2",
+      "name": "Baseline Configuration",
+      "family": "CM",
+      "description": "The organization develops, documents, and maintains a current baseline configuration of the information system.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_baseline_config",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Document baseline system configuration",
+        "Use configuration management tools (Ansible, Chef, Puppet)",
+        "Maintain system inventory",
+        "Version control configuration files",
+        "Review baseline configuration at least annually"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 CM-2", "CIS Control 10"],
+      "related_controls": ["CM-6", "CM-7", "CM-8"]
+    },
+    {
+      "id": "CM-6",
+      "name": "Configuration Settings",
+      "family": "CM",
+      "description": "The organization establishes and documents configuration settings for IT products employed within the information system.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_config_settings",
+      "likelihood": 3,
+      "impact": 3,
+      "remediation": [
+        "Apply CIS benchmark settings",
+        "Use SCAP/OVAL for configuration validation",
+        "Automate configuration enforcement",
+        "Document deviations from baseline with risk acceptance",
+        "Scan for configuration drift regularly"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 CM-6", "CIS Benchmarks"],
+      "related_controls": ["CM-2", "CM-7"]
+    },
+    {
+      "id": "CM-7",
+      "name": "Least Functionality",
+      "family": "CM",
+      "description": "The organization configures the information system to provide only essential capabilities.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_least_functionality",
+      "likelihood": 3,
+      "impact": 3,
+      "remediation": [
+        "Disable unnecessary services (telnet, ftp, rsh, rlogin)",
+        "Remove unnecessary packages and software",
+        "Close unnecessary network ports",
+        "Implement application whitelisting",
+        "Disable unused filesystems (cramfs, freevxfs, jffs2, hfs)"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 CM-7", "CIS Benchmark 2.2"],
+      "related_controls": ["CM-2", "CM-6", "SC-7"]
+    },
+    {
+      "id": "CM-8",
+      "name": "System Component Inventory",
+      "family": "CM",
+      "description": "The organization develops and documents an inventory of information system components.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_inventory",
+      "likelihood": 2,
+      "impact": 2,
+      "remediation": [
+        "Maintain hardware and software inventory",
+        "Use automated discovery tools",
+        "Review inventory quarterly",
+        "Track software versions for vulnerability management",
+        "Document system owners and data classifications"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 CM-8", "CIS Control 1, 2"],
+      "related_controls": ["CM-2", "SI-2"]
+    },
+    {
+      "id": "IA-2",
+      "name": "Identification and Authentication (Organizational Users)",
+      "family": "IA",
+      "description": "The information system uniquely identifies and authenticates organizational users.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_user_authentication",
+      "likelihood": 4,
+      "impact": 5,
+      "remediation": [
+        "Enforce unique user accounts (no shared accounts)",
+        "Implement multi-factor authentication for privileged access",
+        "Use strong authentication mechanisms",
+        "Disable anonymous/guest accounts",
+        "Implement single sign-on with MFA"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 IA-2"],
+      "related_controls": ["AC-2", "IA-5"]
+    },
+    {
+      "id": "IA-5",
+      "name": "Authenticator Management",
+      "family": "IA",
+      "description": "The organization manages information system authenticators by verifying, establishing, and revoking authenticators.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_password_policy",
+      "likelihood": 4,
+      "impact": 4,
+      "remediation": [
+        "Set minimum password length to 14+ characters",
+        "Require password complexity (uppercase, lowercase, digits, symbols)",
+        "Set maximum password age to 90 days",
+        "Set minimum password age to 1 day",
+        "Enforce password history (24 previous passwords)",
+        "Use /etc/login.defs and PAM for enforcement"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 IA-5", "CIS Benchmark 5.4"],
+      "related_controls": ["AC-7", "IA-2"]
+    },
+    {
+      "id": "IA-8",
+      "name": "Identification and Authentication (Non-Organizational Users)",
+      "family": "IA",
+      "description": "The information system uniquely identifies and authenticates non-organizational users.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_nonorg_authentication",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement separate authentication for external users",
+        "Use federated identity for B2B connections",
+        "Apply the same authentication standards as organizational users",
+        "Log all non-organizational user access",
+        "Review non-organizational accounts regularly"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 IA-8"],
+      "related_controls": ["IA-2", "AC-2"]
+    },
+    {
+      "id": "SC-7",
+      "name": "Boundary Protection",
+      "family": "SC",
+      "description": "The information system monitors and controls communications at the external boundary and key internal boundaries.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_boundary_protection",
+      "likelihood": 4,
+      "impact": 4,
+      "remediation": [
+        "Enable and configure host-based firewall (iptables/nftables/ufw)",
+        "Implement network segmentation",
+        "Deploy intrusion detection/prevention systems",
+        "Block unnecessary inbound and outbound connections",
+        "Document firewall rules and review regularly"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SC-7", "CIS Benchmark 3.5"],
+      "related_controls": ["CM-7", "SC-8"]
+    },
+    {
+      "id": "SC-8",
+      "name": "Transmission Confidentiality and Integrity",
+      "family": "SC",
+      "description": "The information system implements cryptographic mechanisms to prevent unauthorized disclosure of information during transmission.",
+      "priority": "P1",
+      "baseline": ["Moderate", "High"],
+      "check_id": "check_transmission_security",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Disable Telnet, FTP, and other cleartext protocols",
+        "Use TLS 1.2+ for all network communications",
+        "Use SSH protocol 2 only",
+        "Configure SSH with strong ciphers and MACs",
+        "Implement certificate-based authentication"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SC-8", "CIS Benchmark 5.2"],
+      "related_controls": ["SC-7", "SC-12", "SC-13"]
+    },
+    {
+      "id": "SC-12",
+      "name": "Cryptographic Key Establishment and Management",
+      "family": "SC",
+      "description": "The organization establishes and manages cryptographic keys for required cryptography employed within the information system.",
+      "priority": "P1",
+      "baseline": ["Moderate", "High"],
+      "check_id": "check_key_management",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Implement a key management policy",
+        "Use key lengths of at least 2048-bit RSA or 256-bit AES",
+        "Rotate cryptographic keys annually",
+        "Protect private keys with strong passphrases",
+        "Use hardware security modules (HSM) for critical keys"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SC-12", "NIST SP 800-57"],
+      "related_controls": ["SC-8", "SC-13"]
+    },
+    {
+      "id": "SC-13",
+      "name": "Cryptographic Protection",
+      "family": "SC",
+      "description": "The information system implements FIPS-validated or NSA-approved cryptography.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_crypto_protection",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Use FIPS 140-2/3 validated cryptographic modules",
+        "Disable weak ciphers (DES, RC4, MD5, SHA-1 for signing)",
+        "Configure SSH to use approved algorithms",
+        "Use AES-256 for data at rest encryption",
+        "Implement TLS 1.3 where possible"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SC-13", "FIPS 140-3"],
+      "related_controls": ["SC-8", "SC-12"]
+    },
+    {
+      "id": "SI-2",
+      "name": "Flaw Remediation",
+      "family": "SI",
+      "description": "The organization identifies, reports, and corrects information system flaws.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_patch_management",
+      "likelihood": 4,
+      "impact": 4,
+      "remediation": [
+        "Enable automatic security updates",
+        "Implement patch management process",
+        "Patch critical vulnerabilities within 30 days",
+        "Track unpatched systems",
+        "Test patches before deployment"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SI-2", "CIS Control 7"],
+      "related_controls": ["CM-8", "SI-3"]
+    },
+    {
+      "id": "SI-3",
+      "name": "Malicious Code Protection",
+      "family": "SI",
+      "description": "The organization implements malicious code protection mechanisms at information system entry and exit points.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_malware_protection",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Install antivirus/antimalware software (ClamAV on Linux)",
+        "Enable real-time scanning",
+        "Update malware signatures automatically",
+        "Configure regular scheduled scans",
+        "Implement file integrity monitoring (AIDE/Tripwire)"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SI-3", "CIS Control 8"],
+      "related_controls": ["SI-2", "SI-4"]
+    },
+    {
+      "id": "SI-4",
+      "name": "System Monitoring",
+      "family": "SI",
+      "description": "The organization monitors the information system to detect attacks and indicators of potential attacks.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_system_monitoring",
+      "likelihood": 3,
+      "impact": 3,
+      "remediation": [
+        "Deploy host-based intrusion detection (AIDE, OSSEC)",
+        "Configure network monitoring",
+        "Implement security information and event management (SIEM)",
+        "Set up alerts for anomalous activity",
+        "Conduct regular security assessments"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SI-4", "CIS Control 6"],
+      "related_controls": ["AU-6", "SI-3"]
+    },
+    {
+      "id": "SI-5",
+      "name": "Security Alerts, Advisories, and Directives",
+      "family": "SI",
+      "description": "The organization receives information system security alerts, advisories, and directives from external organizations on an ongoing basis.",
+      "priority": "P1",
+      "baseline": ["Low", "Moderate", "High"],
+      "check_id": "check_security_alerts",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Subscribe to US-CERT alerts and advisories",
+        "Subscribe to vendor security bulletins",
+        "Implement a vulnerability management program",
+        "Track CVEs for installed software",
+        "Assign responsibility for monitoring security advisories"
+      ],
+      "references": ["NIST SP 800-53 Rev 5 SI-5"],
+      "related_controls": ["SI-2", "SI-4"]
+    }
+  ]
+}

@@ -1,0 +1,1663 @@
+{
+  "generated_at": "2026-03-31T19:15:28.556370Z",
+  "generator": "ComplianceAuditor v1.0.0 (demo)",
+  "audit_results": [
+    {
+      "framework_id": "nist",
+      "framework_name": "NIST 800-53 Rev 5",
+      "framework_version": "5.1",
+      "baseline": "Moderate",
+      "start_time": "2026-03-31T19:15:28.406353Z",
+      "end_time": "2026-03-31T19:15:28.406618Z",
+      "summary": {
+        "total_checks": 25,
+        "passed": 8,
+        "failed": 11,
+        "not_applicable": 0,
+        "errors": 0,
+        "manual": 6,
+        "compliance_percentage": 42.1,
+        "aggregate_risk_score": 127
+      },
+      "checks": [
+        {
+          "control_id": "AC-2",
+          "control_name": "Account Management",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The organization manages information system accounts, including establishing, activating, modifying, reviewing, disabling, and removing accounts.",
+          "details": "Account management checks passed. 25 user accounts found.",
+          "remediation": [
+            "Implement a formal account management process",
+            "Review user accounts quarterly",
+            "Disable inactive accounts after 90 days",
+            "Remove terminated user accounts within 24 hours",
+            "Maintain an account inventory"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406394Z",
+          "evidence": {
+            "user_count": 25,
+            "uid_zero_nonroot": []
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AC-2",
+            "CIS Control 5"
+          ]
+        },
+        {
+          "control_id": "AC-3",
+          "control_name": "Access Enforcement",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The information system enforces approved authorizations for logical access to information and system resources.",
+          "details": "File access enforcement checks passed.",
+          "remediation": [
+            "Implement role-based access control (RBAC)",
+            "Apply principle of least privilege",
+            "Use access control lists on sensitive files",
+            "Review and audit access permissions regularly",
+            "Enforce separation of duties"
+          ],
+          "likelihood": 3,
+          "impact": 5,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406411Z",
+          "evidence": {
+            "checked_files": [
+              "/etc/passwd",
+              "/etc/shadow",
+              "/etc/group",
+              "/etc/gshadow",
+              "/etc/sudoers",
+              "/etc/ssh/sshd_config"
+            ]
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AC-3"
+          ]
+        },
+        {
+          "control_id": "AC-6",
+          "control_name": "Least Privilege",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The organization employs the principle of least privilege, allowing only authorized accesses for users which are necessary to accomplish assigned tasks.",
+          "details": "Least privilege checks passed.",
+          "remediation": [
+            "Audit sudo access and remove unnecessary privileges",
+            "Ensure no users have UID 0 except root",
+            "Review and restrict SUID/SGID binaries",
+            "Implement privilege escalation logging",
+            "Regularly review group memberships"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406422Z",
+          "evidence": {
+            "uid_zero": [],
+            "sudo": {
+              "nopasswd_users": [],
+              "sudo_group_exists": true
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AC-6",
+            "CIS Control 6"
+          ]
+        },
+        {
+          "control_id": "AC-7",
+          "control_name": "Unsuccessful Logon Attempts",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The information system enforces a limit of consecutive invalid logon attempts by a user and automatically locks the account.",
+          "details": "No account lockout policy found (pam_faillock or pam_tally2 not configured).",
+          "remediation": [
+            "Configure pam_tally2 or pam_faillock to lock accounts after 5 failed attempts",
+            "Set account lockout duration to at least 15 minutes",
+            "Configure /etc/pam.d/system-auth with appropriate auth required pam_faillock.so settings",
+            "Log failed authentication attempts",
+            "Alert on repeated failed login attempts"
+          ],
+          "likelihood": 4,
+          "impact": 3,
+          "risk_score": 12,
+          "risk_level": "MEDIUM",
+          "timestamp": "2026-03-31T19:15:28.406429Z",
+          "evidence": {
+            "pam": {
+              "faillock_configured": false,
+              "tally_configured": false,
+              "pwquality_configured": false,
+              "minlen": null
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AC-7",
+            "CIS Benchmark 5.4.2"
+          ]
+        },
+        {
+          "control_id": "AC-17",
+          "control_name": "Remote Access",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization establishes and documents usage restrictions and implementation guidance for each type of remote access allowed.",
+          "details": "PermitRootLogin is not disabled; PermitEmptyPasswords is enabled",
+          "remediation": [
+            "Disable root login via SSH (PermitRootLogin no)",
+            "Use SSH protocol 2 only",
+            "Limit SSH access to authorized users/groups",
+            "Implement MFA for remote access",
+            "Use VPN for remote administrative access"
+          ],
+          "likelihood": 4,
+          "impact": 4,
+          "risk_score": 16,
+          "risk_level": "HIGH",
+          "timestamp": "2026-03-31T19:15:28.406438Z",
+          "evidence": {
+            "ssh_config": {
+              "Include": "/etc/ssh/sshd_config.d/*.conf",
+              "KbdInteractiveAuthentication": "no",
+              "UsePAM": "yes",
+              "X11Forwarding": "yes",
+              "PrintMotd": "no",
+              "AcceptEnv": "LANG LC_* COLORTERM NO_COLOR",
+              "Subsystem": "sftp\t/usr/lib/openssh/sftp-server",
+              "PermitRootLogin": "yes",
+              "PermitEmptyPasswords": "yes",
+              "PasswordAuthentication": "yes"
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AC-17",
+            "CIS Benchmark 5.2"
+          ]
+        },
+        {
+          "control_id": "AU-2",
+          "control_name": "Event Logging",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization determines that the information system is capable of auditing defined auditable events.",
+          "details": "Neither auditd nor rsyslog found.",
+          "remediation": [
+            "Install and enable auditd",
+            "Configure audit rules for authentication events",
+            "Configure audit rules for privilege escalation",
+            "Configure audit rules for file access",
+            "Enable system logging via rsyslog or syslog-ng"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 9,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406458Z",
+          "evidence": {
+            "logging": {
+              "auditd_installed": false,
+              "auditd_running": false,
+              "rsyslog_installed": false,
+              "rsyslog_running": false,
+              "audit_rules": [],
+              "log_files": []
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AU-2",
+            "CIS Benchmark 4.1"
+          ]
+        },
+        {
+          "control_id": "AU-3",
+          "control_name": "Content of Audit Records",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The information system produces audit records that contain information to establish what, when, where, by whom events occurred.",
+          "details": "No audit rules configured or auditd not available.",
+          "remediation": [
+            "Ensure audit records include: date/time, user ID, event type, outcome",
+            "Configure auditd to log process IDs and session IDs",
+            "Include source IP addresses in authentication logs",
+            "Ensure system clock is synchronized via NTP",
+            "Review log format for completeness"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406463Z",
+          "evidence": {
+            "rule_count": 0
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AU-3"
+          ]
+        },
+        {
+          "control_id": "AU-6",
+          "control_name": "Audit Record Review",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The organization reviews and analyzes information system audit records for indications of inappropriate or unusual activity.",
+          "details": "Log review procedures require manual verification. Check that logs are reviewed regularly and anomalies investigated.",
+          "remediation": [
+            "Implement centralized log management (SIEM)",
+            "Configure automated alerts for suspicious activity",
+            "Conduct weekly log reviews",
+            "Document log review procedures",
+            "Train staff on log analysis"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 9,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406469Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 AU-6"
+          ]
+        },
+        {
+          "control_id": "AU-8",
+          "control_name": "Time Stamps",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The information system uses internal system clocks to generate time stamps for audit records.",
+          "details": "Time synchronization service is running.",
+          "remediation": [
+            "Install and configure NTP (chrony or ntpd)",
+            "Synchronize to authoritative time sources",
+            "Configure timezone appropriately",
+            "Verify time synchronization is working",
+            "Monitor for time drift"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406477Z",
+          "evidence": {
+            "time_sync": {
+              "ntp_running": false,
+              "chrony_running": true,
+              "timesyncd_running": false
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AU-8",
+            "CIS Benchmark 2.2.1"
+          ]
+        },
+        {
+          "control_id": "AU-12",
+          "control_name": "Audit Record Generation",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The information system provides audit record generation capability for auditable events defined in AU-2.",
+          "details": "auditd is not installed.",
+          "remediation": [
+            "Enable auditd service and ensure it starts at boot",
+            "Configure comprehensive audit rules in /etc/audit/audit.rules",
+            "Set appropriate audit buffer sizes",
+            "Configure audit failure handling (PANIC or SYSLOG)",
+            "Test audit rule generation with auditctl -l"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406518Z",
+          "evidence": {
+            "auditd": {
+              "auditd_installed": false,
+              "auditd_running": false,
+              "rsyslog_installed": false,
+              "rsyslog_running": false,
+              "audit_rules": [],
+              "log_files": []
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 AU-12"
+          ]
+        },
+        {
+          "control_id": "CM-2",
+          "control_name": "Baseline Configuration",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The organization develops, documents, and maintains a current baseline configuration of the information system.",
+          "details": "Baseline configuration documentation requires manual verification. Confirm configuration management tools are in use (Ansible, Chef, Puppet).",
+          "remediation": [
+            "Document baseline system configuration",
+            "Use configuration management tools (Ansible, Chef, Puppet)",
+            "Maintain system inventory",
+            "Version control configuration files",
+            "Review baseline configuration at least annually"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406525Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 CM-2",
+            "CIS Control 10"
+          ]
+        },
+        {
+          "control_id": "CM-6",
+          "control_name": "Configuration Settings",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization establishes and documents configuration settings for IT products employed within the information system.",
+          "details": "net.ipv4.conf.all.send_redirects=1 (expected 0); net.ipv4.conf.all.accept_redirects=1 (expected 0)",
+          "remediation": [
+            "Apply CIS benchmark settings",
+            "Use SCAP/OVAL for configuration validation",
+            "Automate configuration enforcement",
+            "Document deviations from baseline with risk acceptance",
+            "Scan for configuration drift regularly"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 9,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406540Z",
+          "evidence": {
+            "sysctl": {
+              "net.ipv4.ip_forward": "0",
+              "net.ipv4.conf.all.send_redirects": "1",
+              "net.ipv4.conf.all.accept_redirects": "1",
+              "net.ipv4.conf.all.accept_source_route": "0",
+              "net.ipv4.tcp_syncookies": "1",
+              "net.ipv6.conf.all.accept_redirects": "1",
+              "net.ipv6.conf.all.accept_source_route": "0"
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 CM-6",
+            "CIS Benchmarks"
+          ]
+        },
+        {
+          "control_id": "CM-7",
+          "control_name": "Least Functionality",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The organization configures the information system to provide only essential capabilities.",
+          "details": "No unnecessary services detected.",
+          "remediation": [
+            "Disable unnecessary services (telnet, ftp, rsh, rlogin)",
+            "Remove unnecessary packages and software",
+            "Close unnecessary network ports",
+            "Implement application whitelisting",
+            "Disable unused filesystems (cramfs, freevxfs, jffs2, hfs)"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406549Z",
+          "evidence": {
+            "checked_services": [
+              "telnet",
+              "rsh",
+              "rlogin",
+              "rexec",
+              "ftp",
+              "tftp",
+              "xinetd"
+            ]
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 CM-7",
+            "CIS Benchmark 2.2"
+          ]
+        },
+        {
+          "control_id": "CM-8",
+          "control_name": "System Component Inventory",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The organization develops and documents an inventory of information system components.",
+          "details": "System component inventory requires manual verification. Confirm an up-to-date hardware and software inventory is maintained.",
+          "remediation": [
+            "Maintain hardware and software inventory",
+            "Use automated discovery tools",
+            "Review inventory quarterly",
+            "Track software versions for vulnerability management",
+            "Document system owners and data classifications"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 4,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406553Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 CM-8",
+            "CIS Control 1, 2"
+          ]
+        },
+        {
+          "control_id": "IA-2",
+          "control_name": "Identification and Authentication (Organizational Users)",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The information system uniquely identifies and authenticates organizational users.",
+          "details": "User authentication checks passed.",
+          "remediation": [
+            "Enforce unique user accounts (no shared accounts)",
+            "Implement multi-factor authentication for privileged access",
+            "Use strong authentication mechanisms",
+            "Disable anonymous/guest accounts",
+            "Implement single sign-on with MFA"
+          ],
+          "likelihood": 4,
+          "impact": 5,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406559Z",
+          "evidence": {
+            "total_users": 25
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 IA-2"
+          ]
+        },
+        {
+          "control_id": "IA-5",
+          "control_name": "Authenticator Management",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization manages information system authenticators by verifying, establishing, and revoking authenticators.",
+          "details": "PASS_MAX_DAYS=99999 (should be \u2264365)",
+          "remediation": [
+            "Set minimum password length to 14+ characters",
+            "Require password complexity (uppercase, lowercase, digits, symbols)",
+            "Set maximum password age to 90 days",
+            "Set minimum password age to 1 day",
+            "Enforce password history (24 previous passwords)",
+            "Use /etc/login.defs and PAM for enforcement"
+          ],
+          "likelihood": 4,
+          "impact": 4,
+          "risk_score": 16,
+          "risk_level": "HIGH",
+          "timestamp": "2026-03-31T19:15:28.406568Z",
+          "evidence": {
+            "login_defs": {
+              "MAIL_DIR": "/var/mail",
+              "LOG_UNKFAIL_ENAB": "no",
+              "LOG_OK_LOGINS": "no",
+              "HUSHLOGIN_FILE": ".hushlogin",
+              "ENV_SUPATH": "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "ENV_PATH": "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games",
+              "TTYPERM": "0600",
+              "ERASECHAR": "0177",
+              "KILLCHAR": "025",
+              "HOME_MODE": "0700",
+              "PASS_MAX_DAYS": "99999",
+              "PASS_MIN_DAYS": "0",
+              "PASS_WARN_AGE": "7",
+              "UID_MIN": "1000",
+              "UID_MAX": "60000",
+              "SUB_UID_MIN": "100000",
+              "SUB_UID_MAX": "600100000",
+              "SUB_UID_COUNT": "65536",
+              "GID_MIN": "1000",
+              "GID_MAX": "60000",
+              "SUB_GID_MIN": "100000",
+              "SUB_GID_MAX": "600100000",
+              "SUB_GID_COUNT": "65536",
+              "LOGIN_RETRIES": "5",
+              "LOGIN_TIMEOUT": "60",
+              "CHFN_RESTRICT": "rwh",
+              "ENCRYPT_METHOD": "YESCRYPT",
+              "DEFAULT_HOME": "yes",
+              "NONEXISTENT": "/nonexistent",
+              "USERGROUPS_ENAB": "yes"
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 IA-5",
+            "CIS Benchmark 5.4"
+          ]
+        },
+        {
+          "control_id": "IA-8",
+          "control_name": "Identification and Authentication (Non-Organizational Users)",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The information system uniquely identifies and authenticates non-organizational users.",
+          "details": "Non-organizational user authentication requires manual review. Verify external access uses the same authentication standards.",
+          "remediation": [
+            "Implement separate authentication for external users",
+            "Use federated identity for B2B connections",
+            "Apply the same authentication standards as organizational users",
+            "Log all non-organizational user access",
+            "Review non-organizational accounts regularly"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 12,
+          "risk_level": "MEDIUM",
+          "timestamp": "2026-03-31T19:15:28.406572Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 IA-8"
+          ]
+        },
+        {
+          "control_id": "SC-7",
+          "control_name": "Boundary Protection",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The information system monitors and controls communications at the external boundary and key internal boundaries.",
+          "details": "No active host-based firewall detected (iptables/nftables/ufw).",
+          "remediation": [
+            "Enable and configure host-based firewall (iptables/nftables/ufw)",
+            "Implement network segmentation",
+            "Deploy intrusion detection/prevention systems",
+            "Block unnecessary inbound and outbound connections",
+            "Document firewall rules and review regularly"
+          ],
+          "likelihood": 4,
+          "impact": 4,
+          "risk_score": 16,
+          "risk_level": "HIGH",
+          "timestamp": "2026-03-31T19:15:28.406577Z",
+          "evidence": {
+            "network": {
+              "firewall_active": false,
+              "open_ports": [],
+              "interfaces": [
+                "lo",
+                "eth0"
+              ],
+              "open_ports_raw": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                            \nLISTEN 0      4096         0.0.0.0:111        0.0.0.0:*                                      \nLISTEN 0      5            0.0.0.0:7860       0.0.0.0:*    users:((\"python\",pid=52792,fd=3)) \nLISTEN 0      5       169.254.0.21:18082      0.0.0.0:*                                      \nLISTEN 0      5          127.0.0.1:18082      0.0.0.0:*    users:((\"python\",pid=55151,fd=14))\nLISTEN 0      4096               *:22               *:*                                      \nLISTEN 0      4096            [::]:111           [::]:*                                      \nLISTEN 0      4096               *:49983            *:*"
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 SC-7",
+            "CIS Benchmark 3.5"
+          ]
+        },
+        {
+          "control_id": "SC-8",
+          "control_name": "Transmission Confidentiality and Integrity",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The information system implements cryptographic mechanisms to prevent unauthorized disclosure of information during transmission.",
+          "details": "Transmission security checks passed.",
+          "remediation": [
+            "Disable Telnet, FTP, and other cleartext protocols",
+            "Use TLS 1.2+ for all network communications",
+            "Use SSH protocol 2 only",
+            "Configure SSH with strong ciphers and MACs",
+            "Implement certificate-based authentication"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406583Z",
+          "evidence": {
+            "ssh_config": {
+              "Include": "/etc/ssh/sshd_config.d/*.conf",
+              "KbdInteractiveAuthentication": "no",
+              "UsePAM": "yes",
+              "X11Forwarding": "yes",
+              "PrintMotd": "no",
+              "AcceptEnv": "LANG LC_* COLORTERM NO_COLOR",
+              "Subsystem": "sftp\t/usr/lib/openssh/sftp-server",
+              "PermitRootLogin": "yes",
+              "PermitEmptyPasswords": "yes",
+              "PasswordAuthentication": "yes"
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 SC-8",
+            "CIS Benchmark 5.2"
+          ]
+        },
+        {
+          "control_id": "SC-12",
+          "control_name": "Cryptographic Key Establishment and Management",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The organization establishes and manages cryptographic keys for required cryptography employed within the information system.",
+          "details": "Cryptographic key management requires manual review. Verify key rotation schedules, key lengths, and HSM usage.",
+          "remediation": [
+            "Implement a key management policy",
+            "Use key lengths of at least 2048-bit RSA or 256-bit AES",
+            "Rotate cryptographic keys annually",
+            "Protect private keys with strong passphrases",
+            "Use hardware security modules (HSM) for critical keys"
+          ],
+          "likelihood": 2,
+          "impact": 4,
+          "risk_score": 8,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406588Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 SC-12",
+            "NIST SP 800-57"
+          ]
+        },
+        {
+          "control_id": "SC-13",
+          "control_name": "Cryptographic Protection",
+          "framework": "nist",
+          "status": "PASS",
+          "description": "The information system implements FIPS-validated or NSA-approved cryptography.",
+          "details": "Cryptographic protection checks passed.",
+          "remediation": [
+            "Use FIPS 140-2/3 validated cryptographic modules",
+            "Disable weak ciphers (DES, RC4, MD5, SHA-1 for signing)",
+            "Configure SSH to use approved algorithms",
+            "Use AES-256 for data at rest encryption",
+            "Implement TLS 1.3 where possible"
+          ],
+          "likelihood": 2,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.406594Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 SC-13",
+            "FIPS 140-3"
+          ]
+        },
+        {
+          "control_id": "SI-2",
+          "control_name": "Flaw Remediation",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization identifies, reports, and corrects information system flaws.",
+          "details": "10 security updates pending (total: 27).",
+          "remediation": [
+            "Enable automatic security updates",
+            "Implement patch management process",
+            "Patch critical vulnerabilities within 30 days",
+            "Track unpatched systems",
+            "Test patches before deployment"
+          ],
+          "likelihood": 4,
+          "impact": 4,
+          "risk_score": 16,
+          "risk_level": "HIGH",
+          "timestamp": "2026-03-31T19:15:28.406599Z",
+          "evidence": {
+            "pending_updates": {
+              "total_count": 27,
+              "security_count": 10
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 SI-2",
+            "CIS Control 7"
+          ]
+        },
+        {
+          "control_id": "SI-3",
+          "control_name": "Malicious Code Protection",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization implements malicious code protection mechanisms at information system entry and exit points.",
+          "details": "No anti-malware or integrity tools found (ClamAV, AIDE, rkhunter).",
+          "remediation": [
+            "Install antivirus/antimalware software (ClamAV on Linux)",
+            "Enable real-time scanning",
+            "Update malware signatures automatically",
+            "Configure regular scheduled scans",
+            "Implement file integrity monitoring (AIDE/Tripwire)"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 12,
+          "risk_level": "MEDIUM",
+          "timestamp": "2026-03-31T19:15:28.406604Z",
+          "evidence": {
+            "security_tools": {
+              "clamav": false,
+              "aide": false,
+              "rkhunter": false,
+              "chkrootkit": false,
+              "ossec": false,
+              "tripwire": false,
+              "luks": false
+            }
+          },
+          "references": [
+            "NIST SP 800-53 Rev 5 SI-3",
+            "CIS Control 8"
+          ]
+        },
+        {
+          "control_id": "SI-4",
+          "control_name": "System Monitoring",
+          "framework": "nist",
+          "status": "FAIL",
+          "description": "The organization monitors the information system to detect attacks and indicators of potential attacks.",
+          "details": "No system monitoring detected (auditd, OSSEC/HIDS).",
+          "remediation": [
+            "Deploy host-based intrusion detection (AIDE, OSSEC)",
+            "Configure network monitoring",
+            "Implement security information and event management (SIEM)",
+            "Set up alerts for anomalous activity",
+            "Conduct regular security assessments"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 9,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406608Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 SI-4",
+            "CIS Control 6"
+          ]
+        },
+        {
+          "control_id": "SI-5",
+          "control_name": "Security Alerts, Advisories, and Directives",
+          "framework": "nist",
+          "status": "MANUAL",
+          "description": "The organization receives information system security alerts, advisories, and directives from external organizations on an ongoing basis.",
+          "details": "Security alert subscriptions require manual verification. Confirm subscriptions to US-CERT, vendor bulletins, and CVE feeds.",
+          "remediation": [
+            "Subscribe to US-CERT alerts and advisories",
+            "Subscribe to vendor security bulletins",
+            "Implement a vulnerability management program",
+            "Track CVEs for installed software",
+            "Assign responsibility for monitoring security advisories"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.406612Z",
+          "evidence": {},
+          "references": [
+            "NIST SP 800-53 Rev 5 SI-5"
+          ]
+        }
+      ],
+      "metadata": {
+        "host": "e2b.local"
+      }
+    },
+    {
+      "framework_id": "cis-linux",
+      "framework_name": "CIS Benchmarks for Linux",
+      "framework_version": "2.0",
+      "baseline": "Level 1",
+      "start_time": "2026-03-31T19:15:28.407158Z",
+      "end_time": "2026-03-31T19:15:28.555121Z",
+      "summary": {
+        "total_checks": 44,
+        "passed": 23,
+        "failed": 17,
+        "not_applicable": 4,
+        "errors": 0,
+        "manual": 0,
+        "compliance_percentage": 57.5,
+        "aggregate_risk_score": 138
+      },
+      "checks": [
+        {
+          "control_id": "CIS-1.1.1",
+          "control_name": "Disable unused filesystems - cramfs",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "Ensure mounting of cramfs filesystems is disabled",
+          "details": "cramfs module is disabled.",
+          "remediation": [
+            "Run: echo 'install cramfs /bin/true' >> /etc/modprobe.d/CIS.conf",
+            "Run: rmmod cramfs (if loaded)"
+          ],
+          "likelihood": 1,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.408003Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-1.1.2",
+          "control_name": "Disable unused filesystems - freevxfs",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "Ensure mounting of freevxfs filesystems is disabled",
+          "details": "freevxfs module is disabled.",
+          "remediation": [
+            "Run: echo 'install freevxfs /bin/true' >> /etc/modprobe.d/CIS.conf"
+          ],
+          "likelihood": 1,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.408682Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-1.1.3",
+          "control_name": "Ensure /tmp is configured with nodev,nosuid,noexec",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The /tmp directory is a world-writable directory used for temporary file storage. Ensure it is mounted with nodev, nosuid, and noexec options.",
+          "details": "/tmp mount options: missing noexec",
+          "remediation": [
+            "Add to /etc/fstab: tmpfs /tmp tmpfs defaults,rw,nosuid,nodev,noexec,relatime 0 0",
+            "Remount: mount -o remount,noexec,nosuid,nodev /tmp"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.411865Z",
+          "evidence": {
+            "mounts": "/tmp tmpfs tmpfs rw,nosuid,nodev,size=4078592k,nr_inodes=1048576"
+          },
+          "references": []
+        },
+        {
+          "control_id": "CIS-1.1.4",
+          "control_name": "Ensure /var/tmp is configured with nodev,nosuid,noexec",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The /var/tmp directory is a world-writable directory. Ensure it is mounted with security options.",
+          "details": "/var/tmp has no dedicated mount entry.",
+          "remediation": [
+            "Add nodev,nosuid,noexec mount options for /var/tmp in /etc/fstab"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.411981Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-1.2.1",
+          "control_name": "Ensure package manager repositories are configured",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "Systems need to have package manager repositories configured to ensure software packages are obtained from legitimate, trusted sources.",
+          "details": "No package manager repository configuration found.",
+          "remediation": [
+            "Verify /etc/apt/sources.list or /etc/yum.repos.d/ contains official repositories",
+            "Ensure GPG signing is enabled"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.412007Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-2.1.1",
+          "control_name": "Ensure xinetd is not installed",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The eXtended Internet Daemon (xinetd) is an open source super daemon that replaced the original inetd daemon.",
+          "details": "xinetd is not installed.",
+          "remediation": [
+            "Run: apt-get remove xinetd or yum remove xinetd"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.427554Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-2.1.2",
+          "control_name": "Ensure openbsd-inetd is not installed",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The OpenBSD Inet Daemon provides an open source super server daemon.",
+          "details": "openbsd-inetd is not installed.",
+          "remediation": [
+            "Run: apt-get remove openbsd-inetd"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.446955Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-2.2.1",
+          "control_name": "Ensure time synchronization is in use",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "System time should be synchronized to an authoritative time source using NTP or chrony.",
+          "details": "Time synchronization service is active.",
+          "remediation": [
+            "Install chrony: apt-get install chrony",
+            "Enable: systemctl enable chronyd"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.468952Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-2.2.2",
+          "control_name": "Ensure X Window System is not installed",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The X Window System provides a Graphical User Interface. Unless required, it should not be installed on servers.",
+          "details": "X Window System is not installed.",
+          "remediation": [
+            "Remove X11 packages: apt-get remove xorg or equivalent"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.485191Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-2.2.3",
+          "control_name": "Ensure CUPS is not installed",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The Common Unix Print System (CUPS) provides the ability to print to both local and network printers.",
+          "details": "CUPS is not installed.",
+          "remediation": [
+            "Remove CUPS: apt-get remove cups"
+          ],
+          "likelihood": 1,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.499069Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-3.1.1",
+          "control_name": "Ensure IP forwarding is disabled",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The net.ipv4.ip_forward flag is used to tell the system whether it can forward packets or not.",
+          "details": "IP forwarding is disabled (net.ipv4.ip_forward=0).",
+          "remediation": [
+            "Run: sysctl -w net.ipv4.ip_forward=0",
+            "Add to /etc/sysctl.conf: net.ipv4.ip_forward = 0"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.499189Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-3.1.2",
+          "control_name": "Ensure packet redirect sending is disabled",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "ICMP Redirects are used to send routing information to other hosts.",
+          "details": "net.ipv4.conf.all.send_redirects=1 (should be 0).",
+          "remediation": [
+            "Add to /etc/sysctl.conf: net.ipv4.conf.all.send_redirects = 0",
+            "Run: sysctl -w net.ipv4.conf.all.send_redirects=0"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.499236Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-3.2.1",
+          "control_name": "Ensure source routed packets are not accepted",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "In networking, source routing allows a sender of a packet to partially or fully specify the route the packet takes.",
+          "details": "Source-routed packets are not accepted.",
+          "remediation": [
+            "Add to /etc/sysctl.conf: net.ipv4.conf.all.accept_source_route = 0",
+            "Add: net.ipv6.conf.all.accept_source_route = 0"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.499267Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-3.2.2",
+          "control_name": "Ensure ICMP redirects are not accepted",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "ICMP redirect messages are packets that convey routing information.",
+          "details": "net.ipv4.conf.all.accept_redirects=1 (should be 0).",
+          "remediation": [
+            "Add to /etc/sysctl.conf: net.ipv4.conf.all.accept_redirects = 0",
+            "Run: sysctl -w net.ipv4.conf.all.accept_redirects=0"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.499295Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-3.3.1",
+          "control_name": "Ensure TCP SYN Cookies is enabled",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "When tcp_syncookies is set, the kernel will handle TCP SYN packets normally until the half-open connection queue is full, then start sending cookies.",
+          "details": "TCP SYN cookies are enabled.",
+          "remediation": [
+            "Add to /etc/sysctl.conf: net.ipv4.tcp_syncookies = 1",
+            "Run: sysctl -w net.ipv4.tcp_syncookies=1"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.499324Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-4.1.1",
+          "control_name": "Ensure auditd is installed",
+          "framework": "cis-linux",
+          "status": "NOT_APPLICABLE",
+          "description": "auditd is the userspace component to the Linux Auditing System. It's responsible for writing audit records to the disk.",
+          "details": "Level 2 check \u2014 not applicable for Level 1 baseline",
+          "remediation": [
+            "Install auditd: apt-get install auditd audispd-plugins",
+            "Enable: systemctl enable auditd"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.499332Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-4.1.2",
+          "control_name": "Ensure auditd service is enabled",
+          "framework": "cis-linux",
+          "status": "NOT_APPLICABLE",
+          "description": "The auditd daemon should be enabled at boot to capture system events.",
+          "details": "Level 2 check \u2014 not applicable for Level 1 baseline",
+          "remediation": [
+            "Run: systemctl enable auditd",
+            "Run: systemctl start auditd"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.499340Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-4.2.1",
+          "control_name": "Ensure rsyslog is installed",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The rsyslog software is a recommended replacement to the original syslogd daemon.",
+          "details": "rsyslog is not installed.",
+          "remediation": [
+            "Install rsyslog: apt-get install rsyslog",
+            "Enable: systemctl enable rsyslog"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.518617Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-4.2.2",
+          "control_name": "Ensure rsyslog Service is enabled",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "Once the rsyslog package is installed it needs to be activated.",
+          "details": "rsyslog is not running.",
+          "remediation": [
+            "Run: systemctl enable rsyslog",
+            "Run: systemctl start rsyslog"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.533040Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.1.1",
+          "control_name": "Ensure cron daemon is enabled",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The cron daemon is used to execute batch jobs on the system.",
+          "details": "cron service is not active.",
+          "remediation": [
+            "Enable cron: systemctl enable cron or crond"
+          ],
+          "likelihood": 1,
+          "impact": 1,
+          "risk_score": 1,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553025Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.1.2",
+          "control_name": "Ensure permissions on /etc/crontab are configured",
+          "framework": "cis-linux",
+          "status": "NOT_APPLICABLE",
+          "description": "The /etc/crontab file is used by cron to control its own jobs. The file should be owned by root.",
+          "details": "/etc/crontab does not exist.",
+          "remediation": [
+            "Run: chown root:root /etc/crontab",
+            "Run: chmod og-rwx /etc/crontab"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.553072Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.1",
+          "control_name": "Ensure permissions on /etc/ssh/sshd_config are configured",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The /etc/ssh/sshd_config file contains configuration specifications for sshd.",
+          "details": "Permissions 644 (should be 600 or 640)",
+          "remediation": [
+            "Run: chown root:root /etc/ssh/sshd_config",
+            "Run: chmod og-rwx /etc/ssh/sshd_config"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.553119Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.2",
+          "control_name": "Ensure SSH access is limited",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "There are several options available to limit which users and group of users are allowed to login via SSH.",
+          "details": "No AllowUsers/AllowGroups/DenyUsers/DenyGroups in sshd_config.",
+          "remediation": [
+            "Add to sshd_config: AllowUsers <userlist> or AllowGroups <grouplist>",
+            "Reload SSH: systemctl reload sshd"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 12,
+          "risk_level": "MEDIUM",
+          "timestamp": "2026-03-31T19:15:28.553244Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.3",
+          "control_name": "Ensure SSH LogLevel is appropriate",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "INFO level is the basic level that only records login activity. VERBOSE records login/logout activity and the key fingerprint for any SSH key used for login.",
+          "details": "SSH LogLevel is INFO.",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: LogLevel VERBOSE",
+            "Reload SSH: systemctl reload sshd"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553320Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.4",
+          "control_name": "Ensure SSH X11 forwarding is disabled",
+          "framework": "cis-linux",
+          "status": "NOT_APPLICABLE",
+          "description": "The X11Forwarding parameter provides the ability to tunnel X11 traffic through the connection to enable remote graphic connections.",
+          "details": "Level 2 check \u2014 not applicable for Level 1 baseline",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: X11Forwarding no",
+            "Reload SSH: systemctl reload sshd"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.553328Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.5",
+          "control_name": "Ensure SSH MaxAuthTries is set to 4 or less",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The MaxAuthTries parameter specifies the maximum number of authentication attempts permitted per connection.",
+          "details": "SSH MaxAuthTries=6 (should be \u22644).",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: MaxAuthTries 4",
+            "Reload SSH: systemctl reload sshd"
+          ],
+          "likelihood": 3,
+          "impact": 3,
+          "risk_score": 9,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.553397Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.6",
+          "control_name": "Ensure SSH IgnoreRhosts is enabled",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The IgnoreRhosts parameter specifies that .rhosts and .shosts files will not be used in RhostsRSAAuthentication or HostbasedAuthentication.",
+          "details": "SSH IgnoreRhosts is enabled.",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: IgnoreRhosts yes"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553461Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.7",
+          "control_name": "Ensure SSH HostbasedAuthentication is disabled",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The HostbasedAuthentication parameter specifies if authentication is allowed through trusted hosts via the user of .rhosts.",
+          "details": "SSH HostbasedAuthentication is disabled.",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: HostbasedAuthentication no"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553566Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.8",
+          "control_name": "Ensure SSH root login is disabled",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The PermitRootLogin parameter specifies if the root user can log in using SSH.",
+          "details": "PermitRootLogin=yes (should be 'no' or 'prohibit-password').",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: PermitRootLogin no",
+            "Reload SSH: systemctl reload sshd"
+          ],
+          "likelihood": 4,
+          "impact": 5,
+          "risk_score": 20,
+          "risk_level": "CRITICAL",
+          "timestamp": "2026-03-31T19:15:28.553642Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.9",
+          "control_name": "Ensure SSH PermitEmptyPasswords is disabled",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The PermitEmptyPasswords parameter specifies if the SSH server allows login to accounts with empty password strings.",
+          "details": "PermitEmptyPasswords=yes (should be 'no').",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: PermitEmptyPasswords no"
+          ],
+          "likelihood": 4,
+          "impact": 5,
+          "risk_score": 20,
+          "risk_level": "CRITICAL",
+          "timestamp": "2026-03-31T19:15:28.553709Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.10",
+          "control_name": "Ensure SSH Protocol is set to 2",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "SSH protocol version 1 has known weaknesses and should not be used.",
+          "details": "SSH protocol is 2 (or directive absent \u2014 modern default).",
+          "remediation": [
+            "Set in /etc/ssh/sshd_config: Protocol 2 (or ensure Protocol 1 is not set)"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553773Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.2.11",
+          "control_name": "Ensure only strong ciphers are used in SSH",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "This variable limits the types of ciphers that SSH can use during communication.",
+          "details": "No weak SSH ciphers configured (or using secure defaults).",
+          "remediation": [
+            "Set in sshd_config: Ciphers aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com"
+          ],
+          "likelihood": 2,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.553846Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.3.1",
+          "control_name": "Ensure password creation requirements are configured",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "Strong passwords protect systems from being hacked through brute force methods.",
+          "details": "pam_pwquality or pam_cracklib not found in PAM config",
+          "remediation": [
+            "Install libpam-pwquality or pam_cracklib",
+            "Set minlen=14, dcredit=-1, ucredit=-1, ocredit=-1, lcredit=-1 in /etc/security/pwquality.conf"
+          ],
+          "likelihood": 3,
+          "impact": 4,
+          "risk_score": 12,
+          "risk_level": "MEDIUM",
+          "timestamp": "2026-03-31T19:15:28.553900Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.4.1",
+          "control_name": "Ensure password expiration is 365 days or less",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The PASS_MAX_DAYS parameter in /etc/login.defs allows an administrator to force passwords to expire once they reach a defined age.",
+          "details": "PASS_MAX_DAYS=99999 (should be \u2264365).",
+          "remediation": [
+            "Set in /etc/login.defs: PASS_MAX_DAYS 90",
+            "Apply to existing users: chage --maxdays 90 <user>"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.554008Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.4.2",
+          "control_name": "Ensure minimum days between password changes is configured",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "The PASS_MIN_DAYS parameter in /etc/login.defs allows an administrator to prevent users from changing their password until a minimum number of days have passed.",
+          "details": "PASS_MIN_DAYS=0 (should be \u22651).",
+          "remediation": [
+            "Set in /etc/login.defs: PASS_MIN_DAYS 7"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 4,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.554101Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.4.3",
+          "control_name": "Ensure password expiration warning days is 7 or more",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The PASS_WARN_AGE parameter in /etc/login.defs allows an administrator to notify users that their password will expire in a defined number of days.",
+          "details": "PASS_WARN_AGE=7 (\u22657, compliant).",
+          "remediation": [
+            "Set in /etc/login.defs: PASS_WARN_AGE 7"
+          ],
+          "likelihood": 1,
+          "impact": 1,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.554198Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-5.4.4",
+          "control_name": "Ensure inactive password lock is 30 days or less",
+          "framework": "cis-linux",
+          "status": "FAIL",
+          "description": "User accounts that have been inactive for over a given period of time can be automatically disabled.",
+          "details": "Inactive password lock not configured (useradd -D INACTIVE not set).",
+          "remediation": [
+            "Run: useradd -D -f 30",
+            "Apply to existing users: chage --inactive 30 <user>"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 6,
+          "risk_level": "LOW",
+          "timestamp": "2026-03-31T19:15:28.554927Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.1.1",
+          "control_name": "Ensure permissions on /etc/passwd are configured",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The /etc/passwd file contains user account information. It should be protected from unauthorized access.",
+          "details": "/etc/passwd permissions OK (mode=644).",
+          "remediation": [
+            "Run: chown root:root /etc/passwd",
+            "Run: chmod 644 /etc/passwd"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.554963Z",
+          "evidence": {
+            "mode": "644",
+            "uid": 0
+          },
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.1.2",
+          "control_name": "Ensure permissions on /etc/shadow are configured",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The /etc/shadow file is used to store the information about user accounts that is critical to the security of those accounts.",
+          "details": "/etc/shadow permissions OK (mode=640).",
+          "remediation": [
+            "Run: chown root:shadow /etc/shadow",
+            "Run: chmod o-rwx,g-wx /etc/shadow"
+          ],
+          "likelihood": 3,
+          "impact": 5,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.554984Z",
+          "evidence": {
+            "mode": "640",
+            "uid": 0
+          },
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.1.3",
+          "control_name": "Ensure permissions on /etc/group are configured",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The /etc/group file contains a list of all the valid groups defined in the system.",
+          "details": "/etc/group permissions OK (mode=644).",
+          "remediation": [
+            "Run: chown root:root /etc/group",
+            "Run: chmod 644 /etc/group"
+          ],
+          "likelihood": 2,
+          "impact": 2,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.555002Z",
+          "evidence": {
+            "mode": "644",
+            "uid": 0
+          },
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.1.4",
+          "control_name": "Ensure permissions on /etc/gshadow are configured",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "The /etc/gshadow file is used to store the information about groups that is critical to the security of those accounts.",
+          "details": "/etc/gshadow permissions OK (mode=640).",
+          "remediation": [
+            "Run: chown root:shadow /etc/gshadow",
+            "Run: chmod o-rwx,g-rw /etc/gshadow"
+          ],
+          "likelihood": 2,
+          "impact": 3,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.555020Z",
+          "evidence": {
+            "mode": "640",
+            "uid": 0
+          },
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.2.1",
+          "control_name": "Ensure accounts in /etc/passwd use shadowed passwords",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "Local accounts can use shadowed passwords. Using shadowed passwords enables additional security features.",
+          "details": "All accounts use shadowed passwords.",
+          "remediation": [
+            "Run: pwconv to convert passwords to shadow format"
+          ],
+          "likelihood": 2,
+          "impact": 4,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.555083Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.2.2",
+          "control_name": "Ensure no accounts have empty passwords",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "An account with an empty password represents a significant security risk.",
+          "details": "No accounts have empty passwords.",
+          "remediation": [
+            "Set passwords for accounts with empty passwords",
+            "Lock accounts that do not need passwords: passwd -l <user>"
+          ],
+          "likelihood": 4,
+          "impact": 5,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.555097Z",
+          "evidence": {},
+          "references": []
+        },
+        {
+          "control_id": "CIS-6.2.3",
+          "control_name": "Ensure root is the only UID 0 account",
+          "framework": "cis-linux",
+          "status": "PASS",
+          "description": "Any account with UID 0 has superuser privileges on the system.",
+          "details": "root is the only UID 0 account.",
+          "remediation": [
+            "Review accounts with UID 0: awk -F: '($3 == 0) { print $1 }' /etc/passwd",
+            "Remove or change UID of non-root accounts with UID 0"
+          ],
+          "likelihood": 3,
+          "impact": 5,
+          "risk_score": 0,
+          "risk_level": "INFO",
+          "timestamp": "2026-03-31T19:15:28.555114Z",
+          "evidence": {},
+          "references": []
+        }
+      ],
+      "metadata": {
+        "host": "e2b.local"
+      }
+    }
+  ]
+}

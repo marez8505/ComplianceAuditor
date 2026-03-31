@@ -1,0 +1,424 @@
+{
+  "framework": "HIPAA Security Rule",
+  "version": "45 CFR Part 164",
+  "safeguards": [
+    {
+      "id": "HIPAA-164.308(a)(1)",
+      "section": "164.308(a)(1)",
+      "title": "Risk Analysis",
+      "description": "Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity, and availability of electronic protected health information held by the covered entity.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_risk_analysis",
+      "likelihood": 3,
+      "impact": 5,
+      "remediation": [
+        "Conduct formal risk analysis covering all ePHI",
+        "Document identified risks and their likelihood and impact",
+        "Review risk analysis at least annually or when significant changes occur",
+        "Implement risk management plan to address identified risks"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(2)",
+      "section": "164.308(a)(2)",
+      "title": "Assigned Security Responsibility",
+      "description": "Identify the security official responsible for the development and implementation of security policies and procedures.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_security_officer",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Designate a Security Officer with documented responsibilities",
+        "Ensure Security Officer has authority to enforce policies",
+        "Document the security officer designation in policy"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(3)",
+      "section": "164.308(a)(3)",
+      "title": "Workforce Security",
+      "description": "Implement policies and procedures to ensure that all members of the workforce have appropriate access to electronic protected health information.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_workforce_security",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement authorization and/or supervision procedures",
+        "Implement workforce clearance procedures",
+        "Implement termination procedures",
+        "Review workforce access rights regularly"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(4)",
+      "section": "164.308(a)(4)",
+      "title": "Information Access Management",
+      "description": "Implement policies and procedures for authorizing access to ePHI.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_access_management",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement access authorization procedures",
+        "Establish minimum necessary access policies",
+        "Document access establishment and modification procedures",
+        "Apply role-based access control for ePHI systems"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(5)",
+      "section": "164.308(a)(5)",
+      "title": "Security Awareness and Training",
+      "description": "Implement a security awareness and training program for all members of the workforce.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_security_training",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Implement annual security awareness training",
+        "Include HIPAA-specific topics in training",
+        "Track training completion",
+        "Implement security reminders (periodic updates)"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(6)",
+      "section": "164.308(a)(6)",
+      "title": "Security Incident Procedures",
+      "description": "Implement policies and procedures to address security incidents.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_incident_procedures",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Develop incident response plan including ePHI breaches",
+        "Define response and reporting procedures",
+        "Document incident response outcomes",
+        "Train staff on incident reporting requirements"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(7)",
+      "section": "164.308(a)(7)",
+      "title": "Contingency Plan",
+      "description": "Establish and implement policies and procedures for responding to an emergency or other occurrence that damages systems containing ePHI.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_contingency_plan",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Develop data backup plan for ePHI",
+        "Develop disaster recovery plan",
+        "Develop emergency mode operation plan",
+        "Test contingency plan at least annually"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(8)",
+      "section": "164.308(a)(8)",
+      "title": "Evaluation",
+      "description": "Perform a periodic technical and nontechnical evaluation in response to environmental or operations changes affecting ePHI security.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_periodic_evaluation",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Perform annual security evaluation",
+        "Evaluate after significant system changes",
+        "Document evaluation findings and remediation actions"
+      ]
+    },
+    {
+      "id": "HIPAA-164.310(a)(1)",
+      "section": "164.310(a)(1)",
+      "title": "Facility Access Controls",
+      "description": "Implement policies and procedures to limit physical access to its electronic information systems and the facility or facilities in which they are housed.",
+      "category": "Physical Safeguards",
+      "required": true,
+      "check_id": "check_facility_access",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Implement physical access controls (badge readers, locks)",
+        "Maintain facility access records",
+        "Implement contingency operations plan for facility",
+        "Document hardware maintenance records"
+      ]
+    },
+    {
+      "id": "HIPAA-164.310(b)",
+      "section": "164.310(b)",
+      "title": "Workstation Use",
+      "description": "Implement policies and procedures that specify the proper functions to be performed, the manner in which those functions are to be performed, and the physical attributes of the surroundings of a specific workstation.",
+      "category": "Physical Safeguards",
+      "required": true,
+      "check_id": "check_workstation_use",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Implement workstation use policy",
+        "Require screen lock after inactivity",
+        "Position workstations to minimize unauthorized viewing",
+        "Restrict workstation use to authorized purposes"
+      ]
+    },
+    {
+      "id": "HIPAA-164.310(c)",
+      "section": "164.310(c)",
+      "title": "Workstation Security",
+      "description": "Implement physical safeguards for all workstations that access ePHI to restrict access to authorized users.",
+      "category": "Physical Safeguards",
+      "required": true,
+      "check_id": "check_workstation_security",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Secure workstations in locked rooms or with cable locks",
+        "Implement full disk encryption on mobile devices",
+        "Require authentication to unlock workstations"
+      ]
+    },
+    {
+      "id": "HIPAA-164.310(d)(1)",
+      "section": "164.310(d)(1)",
+      "title": "Device and Media Controls",
+      "description": "Implement policies and procedures that govern the receipt and removal of hardware and electronic media that contain ePHI.",
+      "category": "Physical Safeguards",
+      "required": true,
+      "check_id": "check_device_media_controls",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement media disposal procedures (shredding, wiping)",
+        "Maintain media movement records",
+        "Encrypt ePHI on portable media",
+        "Implement hardware inventory tracking"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(a)(1)",
+      "section": "164.312(a)(1)",
+      "title": "Access Control - Unique User Identification",
+      "description": "Assign a unique name and/or number for identifying and tracking user identity.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_unique_user_id",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Assign unique user IDs to all workforce members",
+        "Prohibit sharing of user accounts",
+        "Implement automatic logoff for ePHI systems"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(a)(2)",
+      "section": "164.312(a)(2)",
+      "title": "Access Control - Emergency Access Procedure",
+      "description": "Establish and implement procedures for obtaining necessary ePHI during an emergency.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_emergency_access",
+      "likelihood": 1,
+      "impact": 3,
+      "remediation": [
+        "Document emergency access procedures",
+        "Test emergency access procedures",
+        "Implement break-glass accounts with enhanced logging"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(b)",
+      "section": "164.312(b)",
+      "title": "Audit Controls",
+      "description": "Implement hardware, software, and/or procedural mechanisms that record and examine activity in information systems that contain or use ePHI.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_audit_controls",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Enable comprehensive audit logging on ePHI systems",
+        "Log user access to ePHI",
+        "Retain logs for minimum 6 years",
+        "Review audit logs regularly"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(c)(1)",
+      "section": "164.312(c)(1)",
+      "title": "Integrity Controls",
+      "description": "Implement policies and procedures to protect ePHI from improper alteration or destruction.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_integrity_controls",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Implement file integrity monitoring",
+        "Use checksums/hashing to verify ePHI integrity",
+        "Implement version control for ePHI",
+        "Test integrity mechanisms regularly"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(d)",
+      "section": "164.312(d)",
+      "title": "Person or Entity Authentication",
+      "description": "Implement procedures to verify that a person or entity seeking access to ePHI is the one claimed.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_entity_authentication",
+      "likelihood": 3,
+      "impact": 4,
+      "remediation": [
+        "Implement strong authentication (MFA) for ePHI access",
+        "Enforce minimum password complexity requirements",
+        "Implement account lockout after failed attempts",
+        "Use biometric or certificate-based authentication where feasible"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(e)(1)",
+      "section": "164.312(e)(1)",
+      "title": "Transmission Security",
+      "description": "Implement technical security measures to guard against unauthorized access to ePHI that is being transmitted over an electronic communications network.",
+      "category": "Technical Safeguards",
+      "required": true,
+      "check_id": "check_transmission_security_hipaa",
+      "likelihood": 3,
+      "impact": 5,
+      "remediation": [
+        "Encrypt all ePHI transmissions using TLS 1.2+",
+        "Disable cleartext protocols for ePHI transmission",
+        "Implement VPN for remote access to ePHI",
+        "Use end-to-end encryption for ePHI in transit"
+      ]
+    },
+    {
+      "id": "HIPAA-164.312(e)(2)",
+      "section": "164.312(e)(2)",
+      "title": "Encryption and Decryption",
+      "description": "Implement a mechanism to encrypt and decrypt ePHI.",
+      "category": "Technical Safeguards",
+      "required": false,
+      "check_id": "check_encryption",
+      "likelihood": 2,
+      "impact": 5,
+      "remediation": [
+        "Implement AES-256 encryption for ePHI at rest",
+        "Use FIPS 140-2 validated cryptographic modules",
+        "Implement key management procedures",
+        "Encrypt mobile devices and portable media containing ePHI"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(b)(1)",
+      "section": "164.308(b)(1)",
+      "title": "Business Associate Contracts",
+      "description": "Obtain satisfactory assurances from business associates that they will appropriately safeguard ePHI.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_baa",
+      "likelihood": 2,
+      "impact": 4,
+      "remediation": [
+        "Execute Business Associate Agreements with all business associates",
+        "Review BAAs annually",
+        "Ensure BAAs include breach notification requirements",
+        "Maintain inventory of all business associates"
+      ]
+    },
+    {
+      "id": "HIPAA-164.530(b)",
+      "section": "164.530(b)",
+      "title": "Privacy Workforce Training",
+      "description": "Train all members of the workforce on policies and procedures with respect to protected health information.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_privacy_training",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Implement HIPAA Privacy Rule training for all workforce",
+        "Document training completion",
+        "Retrain following significant changes to policies"
+      ]
+    },
+    {
+      "id": "HIPAA-164.530(d)",
+      "section": "164.530(d)",
+      "title": "Sanctions Policy",
+      "description": "Apply appropriate sanctions against workforce members who fail to comply with privacy policies and procedures.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_sanctions_policy",
+      "likelihood": 1,
+      "impact": 2,
+      "remediation": [
+        "Document sanctions policy for HIPAA violations",
+        "Communicate sanctions policy to all workforce",
+        "Apply sanctions consistently",
+        "Document all sanctions applied"
+      ]
+    },
+    {
+      "id": "HIPAA-164.530(j)",
+      "section": "164.530(j)",
+      "title": "Documentation Retention",
+      "description": "Retain required documentation for 6 years from the date of its creation or the date when it was last in effect.",
+      "category": "Administrative Safeguards",
+      "required": true,
+      "check_id": "check_documentation_retention",
+      "likelihood": 1,
+      "impact": 3,
+      "remediation": [
+        "Implement 6-year document retention policy",
+        "Back up policy documents securely",
+        "Track document versions and effective dates"
+      ]
+    },
+    {
+      "id": "HIPAA-164.400",
+      "section": "164.400-414",
+      "title": "Breach Notification",
+      "description": "Implement policies and procedures for notifying affected individuals, the Secretary, and media (if applicable) in the event of a breach of unsecured PHI.",
+      "category": "Breach Notification Rule",
+      "required": true,
+      "check_id": "check_breach_notification",
+      "likelihood": 2,
+      "impact": 5,
+      "remediation": [
+        "Develop breach notification procedures",
+        "Define breach assessment process",
+        "Set up notification templates for individuals and HHS",
+        "Establish 60-day notification timeline compliance"
+      ]
+    },
+    {
+      "id": "HIPAA-164.308(a)(1)(ii)(D)",
+      "section": "164.308(a)(1)(ii)(D)",
+      "title": "Information System Activity Review",
+      "description": "Implement procedures to regularly review records of information system activity, such as audit logs, access reports, and security incident tracking reports.",
+      "category": "Administrative Safeguards",
+      "required": false,
+      "check_id": "check_activity_review",
+      "likelihood": 2,
+      "impact": 3,
+      "remediation": [
+        "Establish regular log review procedures",
+        "Review access logs weekly",
+        "Investigate anomalous activity",
+        "Document review outcomes"
+      ]
+    }
+  ]
+}

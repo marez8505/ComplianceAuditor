@@ -1,0 +1,157 @@
+{
+  "audit_trail_version": "1.0",
+  "generated_at": "2026-03-31T19:15:28.635908Z",
+  "hostname": "e2b.local",
+  "entry_count": 9,
+  "last_hash": "7676783a842774e291beeabe3d5922157ceeaa8cc868aed4c87be8589ebd63e8",
+  "entries": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-03-31T19:15:28.406033Z",
+      "event_type": "AUDIT_START",
+      "actor": "system",
+      "action": "START_AUDIT",
+      "resource": "framework:nist-demo",
+      "outcome": "SUCCESS",
+      "hostname": "e2b.local",
+      "details": {
+        "framework": "nist-demo",
+        "timestamp": "2026-03-31T19:15:28.406013Z"
+      },
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "7dbe4abc7b1d38e41a1c9c95ea41dd84aaa58f2a10f88d2fd74cb1f2a65b6a0c"
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-03-31T19:15:28.406689Z",
+      "event_type": "AUDIT_END",
+      "actor": "system",
+      "action": "END_AUDIT",
+      "resource": "framework:nist-demo",
+      "outcome": "SUCCESS",
+      "hostname": "e2b.local",
+      "details": {
+        "framework": "nist-demo",
+        "checks_run": 25,
+        "passed": 8,
+        "failed": 11
+      },
+      "previous_hash": "7dbe4abc7b1d38e41a1c9c95ea41dd84aaa58f2a10f88d2fd74cb1f2a65b6a0c",
+      "entry_hash": "b9feefc04b97cb40340a5b3c2256ee5be0b74afe69aba7cf7d4b782066db009c"
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-03-31T19:15:28.406866Z",
+      "event_type": "AUDIT_START",
+      "actor": "system",
+      "action": "START_AUDIT",
+      "resource": "framework:cis-demo",
+      "outcome": "SUCCESS",
+      "hostname": "e2b.local",
+      "details": {
+        "framework": "cis-demo",
+        "timestamp": "2026-03-31T19:15:28.406859Z"
+      },
+      "previous_hash": "b9feefc04b97cb40340a5b3c2256ee5be0b74afe69aba7cf7d4b782066db009c",
+      "entry_hash": "43975d046e54d9dce7274aa315262a2e96367a93759c053c5d4dbd1fb0b445a5"
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-03-31T19:15:28.555153Z",
+      "event_type": "AUDIT_END",
+      "actor": "system",
+      "action": "END_AUDIT",
+      "resource": "framework:cis-demo",
+      "outcome": "SUCCESS",
+      "hostname": "e2b.local",
+      "details": {
+        "framework": "cis-demo",
+        "checks_run": 44,
+        "passed": 23,
+        "failed": 17
+      },
+      "previous_hash": "43975d046e54d9dce7274aa315262a2e96367a93759c053c5d4dbd1fb0b445a5",
+      "entry_hash": "39bac9330c2e6759299419d95c852e19adaeb3ca1fcf9b684038aaab6b02999b"
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-03-31T19:15:28.556042Z",
+      "event_type": "CHECK_PERFORMED",
+      "actor": "system",
+      "action": "CHECK_CONTROL",
+      "resource": "nist:AC-2",
+      "outcome": "PASS",
+      "hostname": "e2b.local",
+      "details": {
+        "control_id": "AC-2",
+        "details": "Account management checks passed. 25 user accounts found."
+      },
+      "previous_hash": "39bac9330c2e6759299419d95c852e19adaeb3ca1fcf9b684038aaab6b02999b",
+      "entry_hash": "37f83c83ed3d696b16e9d40b8e577606ade07291f072e258daa0502fc3821dd1"
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-03-31T19:15:28.556107Z",
+      "event_type": "CHECK_PERFORMED",
+      "actor": "system",
+      "action": "CHECK_CONTROL",
+      "resource": "nist:AC-3",
+      "outcome": "PASS",
+      "hostname": "e2b.local",
+      "details": {
+        "control_id": "AC-3",
+        "details": "File access enforcement checks passed."
+      },
+      "previous_hash": "37f83c83ed3d696b16e9d40b8e577606ade07291f072e258daa0502fc3821dd1",
+      "entry_hash": "4971200e5fb72b3f322c10e22e1ad2a6c591306d8ff1443a6921055f368d36f2"
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-03-31T19:15:28.556138Z",
+      "event_type": "CHECK_PERFORMED",
+      "actor": "system",
+      "action": "CHECK_CONTROL",
+      "resource": "nist:AC-6",
+      "outcome": "PASS",
+      "hostname": "e2b.local",
+      "details": {
+        "control_id": "AC-6",
+        "details": "Least privilege checks passed."
+      },
+      "previous_hash": "4971200e5fb72b3f322c10e22e1ad2a6c591306d8ff1443a6921055f368d36f2",
+      "entry_hash": "0f283d2a4175ed83ac959f7231fe356c58aeb923e1358d951930ed8c61f6346c"
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-03-31T19:15:28.556165Z",
+      "event_type": "CHECK_PERFORMED",
+      "actor": "system",
+      "action": "CHECK_CONTROL",
+      "resource": "nist:AC-7",
+      "outcome": "FAIL",
+      "hostname": "e2b.local",
+      "details": {
+        "control_id": "AC-7",
+        "details": "No account lockout policy found (pam_faillock or pam_tally2 not configured)."
+      },
+      "previous_hash": "0f283d2a4175ed83ac959f7231fe356c58aeb923e1358d951930ed8c61f6346c",
+      "entry_hash": "aca8f0a8ea7e03cdb083bb9499e8d47297e24efffa59b517572ab608d9f3e999"
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-03-31T19:15:28.556191Z",
+      "event_type": "CHECK_PERFORMED",
+      "actor": "system",
+      "action": "CHECK_CONTROL",
+      "resource": "nist:AC-17",
+      "outcome": "FAIL",
+      "hostname": "e2b.local",
+      "details": {
+        "control_id": "AC-17",
+        "details": "PermitRootLogin is not disabled; PermitEmptyPasswords is enabled"
+      },
+      "previous_hash": "aca8f0a8ea7e03cdb083bb9499e8d47297e24efffa59b517572ab608d9f3e999",
+      "entry_hash": "7676783a842774e291beeabe3d5922157ceeaa8cc868aed4c87be8589ebd63e8"
+    }
+  ]
+}

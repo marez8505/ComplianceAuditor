@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ComplianceAuditor — Executive Summary</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; color: #2d3748; background: #f7fafc; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #1a3c5e, #2c5282); color: white; padding: 30px; border-radius: 10px; margin-bottom: 25px; }
+    h1 { margin: 0 0 8px 0; font-size: 26px; }
+    h2 { color: #2c5282; border-left: 4px solid #2c5282; padding-left: 12px; }
+    .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .risk-banner { padding: 15px 20px; border-radius: 8px; margin: 15px 0; font-size: 15px; }
+    .critical { background: #fff5f5; border-left: 6px solid #fc8181; color: #9b2c2c; }
+    .high { background: #fffaf0; border-left: 6px solid #fbd38d; color: #7b341e; }
+    .medium { background: #fffff0; border-left: 6px solid #faf089; color: #744210; }
+    .good { background: #f0fff4; border-left: 6px solid #68d391; color: #276749; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin: 15px 0; }
+    .metric { text-align: center; background: #f7fafc; padding: 15px; border-radius: 8px; }
+    .metric .value { font-size: 32px; font-weight: 700; }
+    .metric .label { font-size: 11px; text-transform: uppercase; color: #718096; letter-spacing: 1px; }
+    .red { color: #e53e3e; }
+    .orange { color: #dd6b20; }
+    .green { color: #38a169; }
+    .blue { color: #3182ce; }
+    .gray { color: #718096; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #2c5282; color: white; padding: 10px; text-align: left; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tr:hover { background: #ebf8ff; }
+    .progress-wrap { background: #e2e8f0; border-radius: 10px; height: 18px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 10px; }
+    .pct-good { background: #68d391; }
+    .pct-ok { background: #fbd38d; }
+    .pct-bad { background: #fc8181; }
+    footer { text-align: center; padding: 15px; font-size: 11px; color: #a0aec0; }
+    .badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .badge-critical { background: #fed7d7; color: #9b2c2c; }
+    .badge-high { background: #feebc8; color: #7b341e; }
+    .badge-medium { background: #fefcbf; color: #744210; }
+    .badge-low { background: #c6f6d5; color: #276749; }
+    .recommendation { background: #ebf8ff; border-left: 4px solid #3182ce; padding: 12px 15px; border-radius: 4px; margin: 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔐 Executive Compliance Summary</h1>
+    <p style="opacity:0.85; margin:0;">Generated: {{ generated_at }} | ComplianceAuditor v1.0.0 | Author: Edward Marez</p>
+  </div>
+
+  <!-- Risk banner -->
+  {% if risk_assessment %}
+    {% if risk_assessment.critical %}
+    <div class="risk-banner critical">
+      <strong>⚠ CRITICAL RISK IDENTIFIED</strong> — {{ risk_assessment.critical | length }} critical finding(s) require immediate remediation.
+    </div>
+    {% elif risk_assessment.high %}
+    <div class="risk-banner high">
+      <strong>⚠ HIGH RISK IDENTIFIED</strong> — {{ risk_assessment.high | length }} high-severity finding(s) require attention within 30 days.
+    </div>
+    {% elif risk_assessment.medium %}
+    <div class="risk-banner medium">
+      <strong>⚡ MEDIUM RISK</strong> — {{ risk_assessment.medium | length }} medium-severity finding(s) to address within 90 days.
+    </div>
+    {% else %}
+    <div class="risk-banner good">
+      <strong>✓ COMPLIANCE ACCEPTABLE</strong> — No critical or high findings detected.
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h2>Overall Risk Profile</h2>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="value {% if risk_assessment.critical %}red{% elif risk_assessment.high %}orange{% else %}green{% endif %}">
+            {{ risk_assessment.overall_risk_level }}
+          </div>
+          <div class="label">Overall Risk</div>
+        </div>
+        <div class="metric">
+          <div class="value">{{ risk_assessment.aggregate_score }}</div>
+          <div class="label">Risk Score</div>
+        </div>
+        <div class="metric">
+          <div class="value red">{{ risk_assessment.critical | length }}</div>
+          <div class="label">Critical</div>
+        </div>
+        <div class="metric">
+          <div class="value orange">{{ risk_assessment.high | length }}</div>
+          <div class="label">High</div>
+        </div>
+        <div class="metric">
+          <div class="value" style="color:#ca8a04">{{ risk_assessment.medium | length }}</div>
+          <div class="label">Medium</div>
+        </div>
+        <div class="metric">
+          <div class="value green">{{ risk_assessment.low | length }}</div>
+          <div class="label">Low</div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Framework compliance table -->
+  <div class="card">
+    <h2>Framework Compliance Overview</h2>
+    <table>
+      <thead><tr>
+        <th>Framework</th><th>Progress</th><th>Compliance</th>
+        <th>Passed</th><th>Failed</th><th>Risk Score</th>
+      </tr></thead>
+      <tbody>
+        {% for r in audit_results %}
+        <tr>
+          <td><strong>{{ r.framework_name }}</strong><br><small style="color:#718096">v{{ r.framework_version }}</small></td>
+          <td width="200">
+            <div class="progress-wrap">
+              <div class="progress-fill {% if r.compliance_percentage >= 80 %}pct-good{% elif r.compliance_percentage >= 60 %}pct-ok{% else %}pct-bad{% endif %}"
+                   style="width:{{ r.compliance_percentage }}%"></div>
+            </div>
+          </td>
+          <td><strong {% if r.compliance_percentage >= 80 %}class="green"{% elif r.compliance_percentage >= 60 %}class="orange"{% else %}class="red"{% endif %}>
+            {{ r.compliance_percentage }}%</strong></td>
+          <td class="green">{{ r.passed }}</td>
+          <td class="red">{{ r.failed }}</td>
+          <td><strong>{{ r.aggregate_risk_score }}</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Top Priority Findings -->
+  {% if risk_assessment and (risk_assessment.critical or risk_assessment.high) %}
+  <div class="card">
+    <h2>Top Priority Findings</h2>
+    <table>
+      <thead><tr>
+        <th>Framework</th><th>Control</th><th>Severity</th><th>Finding</th><th>Recommended Action</th>
+      </tr></thead>
+      <tbody>
+        {% for f in (risk_assessment.critical + risk_assessment.high)[:10] %}
+        <tr>
+          <td><small>{{ f.framework }}</small></td>
+          <td><strong>{{ f.control_id }}</strong><br><small>{{ f.control_name[:40] }}</small></td>
+          <td>
+            <span class="badge badge-{{ f.risk_level.lower() }}">
+              {{ f.risk_level }} ({{ f.risk_score }})
+            </span>
+          </td>
+          <td style="font-size:13px;">{{ f.details[:150] }}</td>
+          <td style="font-size:13px;">{{ f.remediation[0] if f.remediation else '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <!-- Recommendations -->
+  <div class="card">
+    <h2>Executive Recommendations</h2>
+    {% if risk_assessment and risk_assessment.critical %}
+    <div class="recommendation">
+      <strong>Immediate:</strong> Address {{ risk_assessment.critical | length }} critical finding(s) within 24-72 hours.
+      These represent the highest risk to your security posture.
+    </div>
+    {% endif %}
+    {% if risk_assessment and risk_assessment.high %}
+    <div class="recommendation">
+      <strong>30-Day Plan:</strong> Address {{ risk_assessment.high | length }} high-severity finding(s).
+      Schedule remediation sprints and assign owners.
+    </div>
+    {% endif %}
+    {% if risk_assessment and risk_assessment.medium %}
+    <div class="recommendation">
+      <strong>90-Day Plan:</strong> Address {{ risk_assessment.medium | length }} medium-severity finding(s)
+      in the next quarterly security review cycle.
+    </div>
+    {% endif %}
+    <div class="recommendation">
+      <strong>Ongoing:</strong> Schedule quarterly audits. Maintain audit trail evidence for compliance documentation.
+    </div>
+  </div>
+
+  <footer>
+    ComplianceAuditor v1.0.0 | Author: Edward Marez | MIT License |
+    Covers CSIS-3313 (Risk Management &amp; Compliance) and CSIS-4323 (IT Security Auditing)
+  </footer>
+</div>
+</body>
+</html>
