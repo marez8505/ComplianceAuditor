@@ -8,6 +8,7 @@ Produces HTML and JSON audit reports using Jinja2 templates
 import json
 import os
 from datetime import datetime
+from html import escape
 from typing import Any, Dict, List, Optional
 
 from ..frameworks.base_framework import AuditResult, CheckStatus
@@ -15,6 +16,11 @@ from ..risk.risk_engine import RiskAssessment
 
 
 TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), "templates")
+
+
+def _escape_html(value: Any) -> str:
+    """Escape untrusted report data before inserting it into fallback HTML."""
+    return escape(str(value), quote=True)
 
 
 class ReportGenerator:
@@ -147,26 +153,26 @@ class ReportGenerator:
                 status = c.status.value
                 color = {"PASS": "green", "FAIL": "red", "ERROR": "orange",
                          "MANUAL": "blue", "NOT_APPLICABLE": "gray"}.get(status, "black")
-                rem = "".join(f"<li>{step}</li>" for step in c.remediation)
+                rem = "".join(f"<li>{_escape_html(step)}</li>" for step in c.remediation)
                 checks_html += f"""
                 <tr>
-                  <td><strong>{c.control_id}</strong></td>
-                  <td>{c.control_name}</td>
-                  <td style="color:{color}"><strong>{status}</strong></td>
-                  <td>{c.details[:200]}</td>
-                  <td>{c.risk_score}</td>
+                  <td><strong>{_escape_html(c.control_id)}</strong></td>
+                  <td>{_escape_html(c.control_name)}</td>
+                  <td style="color:{color}"><strong>{_escape_html(status)}</strong></td>
+                  <td>{_escape_html(c.details[:200])}</td>
+                  <td>{_escape_html(c.risk_score)}</td>
                   <td><ul>{rem}</ul></td>
                 </tr>"""
 
             sections.append(f"""
             <section>
-              <h2>{r.framework_name} v{r.framework_version}</h2>
+              <h2>{_escape_html(r.framework_name)} v{_escape_html(r.framework_version)}</h2>
               <div class="scorecard">
-                <span class="stat">Passed: <strong style="color:green">{r.passed}</strong></span>
-                <span class="stat">Failed: <strong style="color:red">{r.failed}</strong></span>
-                <span class="stat">N/A: {r.not_applicable}</span>
-                <span class="stat">Manual: {r.manual}</span>
-                <span class="stat">Compliance: <strong>{r.compliance_percentage}%</strong></span>
+                <span class="stat">Passed: <strong style="color:green">{_escape_html(r.passed)}</strong></span>
+                <span class="stat">Failed: <strong style="color:red">{_escape_html(r.failed)}</strong></span>
+                <span class="stat">N/A: {_escape_html(r.not_applicable)}</span>
+                <span class="stat">Manual: {_escape_html(r.manual)}</span>
+                <span class="stat">Compliance: <strong>{_escape_html(r.compliance_percentage)}%</strong></span>
               </div>
               <table border="1" cellpadding="6" cellspacing="0" width="100%">
                 <thead><tr>
@@ -182,8 +188,8 @@ class ReportGenerator:
             risk_html = f"""
             <section>
               <h2>Risk Assessment Summary</h2>
-              <p>Overall Risk Level: <strong>{risk_assessment.overall_risk_level}</strong></p>
-              <p>Aggregate Risk Score: {risk_assessment.aggregate_score}</p>
+              <p>Overall Risk Level: <strong>{_escape_html(risk_assessment.overall_risk_level)}</strong></p>
+              <p>Aggregate Risk Score: {_escape_html(risk_assessment.aggregate_score)}</p>
               <p>Critical: {len(risk_assessment.critical)} |
                  High: {len(risk_assessment.high)} |
                  Medium: {len(risk_assessment.medium)} |
@@ -194,6 +200,7 @@ class ReportGenerator:
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data:">
   <title>ComplianceAuditor — Full Audit Report</title>
   <style>
     body {{ font-family: Arial, sans-serif; margin: 20px; color: #333; }}
@@ -223,13 +230,13 @@ class ReportGenerator:
             color = "green" if pct >= 80 else ("orange" if pct >= 60 else "red")
             rows += f"""
             <tr>
-              <td>{r.framework_name}</td>
-              <td>{r.total_checks}</td>
-              <td style="color:green">{r.passed}</td>
-              <td style="color:red">{r.failed}</td>
-              <td>{r.not_applicable}</td>
-              <td style="color:{color}"><strong>{pct}%</strong></td>
-              <td>{r.aggregate_risk_score}</td>
+              <td>{_escape_html(r.framework_name)}</td>
+              <td>{_escape_html(r.total_checks)}</td>
+              <td style="color:green">{_escape_html(r.passed)}</td>
+              <td style="color:red">{_escape_html(r.failed)}</td>
+              <td>{_escape_html(r.not_applicable)}</td>
+              <td style="color:{color}"><strong>{_escape_html(pct)}%</strong></td>
+              <td>{_escape_html(r.aggregate_risk_score)}</td>
             </tr>"""
 
         top_findings = ""
@@ -237,18 +244,19 @@ class ReportGenerator:
             for f in (risk_assessment.critical + risk_assessment.high)[:10]:
                 top_findings += f"""
                 <tr>
-                  <td>{f.framework}</td>
-                  <td>{f.control_id}</td>
-                  <td>{f.control_name}</td>
-                  <td style="color:red"><strong>{f.risk_level}</strong></td>
-                  <td>{f.risk_score}</td>
-                  <td>{f.remediation[0] if f.remediation else ''}</td>
+                  <td>{_escape_html(f.framework)}</td>
+                  <td>{_escape_html(f.control_id)}</td>
+                  <td>{_escape_html(f.control_name)}</td>
+                  <td style="color:red"><strong>{_escape_html(f.risk_level)}</strong></td>
+                  <td>{_escape_html(f.risk_score)}</td>
+                  <td>{_escape_html(f.remediation[0] if f.remediation else '')}</td>
                 </tr>"""
 
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data:">
   <title>ComplianceAuditor — Executive Summary</title>
   <style>
     body {{ font-family: Arial, sans-serif; margin: 20px; color: #333; }}
